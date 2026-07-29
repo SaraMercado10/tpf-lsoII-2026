@@ -1,0 +1,29 @@
+services:
+  postgres:
+    image: postgres
+    container_name: postgres-tp
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: 1234
+      POSTGRES_DB: universidad
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql
+      - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql
+  backend:
+    build: ./backend
+    container_name: backend-tp
+    ports:
+      - "3000:3000"
+    depends_on:
+      - postgres
+  frontend:
+    build: .
+    container_name: frontend-tp
+    ports:
+      - "8080:80"
+  
+
+volumes:
+  postgres-data:

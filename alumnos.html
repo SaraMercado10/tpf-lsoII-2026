@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Gestión de Alumnos</title>
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+
+<body class="bg-light">
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="menu.html">
+                <i class="bi bi-mortarboard-fill"></i>
+                Sistema Universitario
+            </a>
+            <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbarMenu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarMenu">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="menu.html">
+                            <i class="bi bi-house-fill"></i>
+                            Inicio
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="personal.html">
+                            <i class="bi bi-people-fill"></i>
+                            Personal
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="alumnos.html">
+                            <i class="bi bi-mortarboard-fill"></i>
+                            Alumnos
+                        </a>
+                    </li>
+                    <li class="nav-item ms-lg-3">
+                        <a class="btn btn-outline-light" href="index.html">
+                            <i class="bi bi-box-arrow-right"></i>
+                            Salir
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <div class="container py-5">
+        <div class="text-center mb-4">
+            <h1 class="fw-bold">
+                <i class="bi bi-mortarboard-fill text-success"></i>
+                Gestión de Alumnos
+            </h1>
+            <p class="text-secondary">
+                Administración de alumnos y datos académicos.
+            </p>
+        </div>
+        <!-- FORMULARIO -->
+        <div class="card shadow border-0 rounded-4 mb-5">
+            <div class="card-header bg-success text-white rounded-top-4">
+                <h4 class="mb-0">
+                    <i class="bi bi-person-plus-fill"></i>
+                    Registrar Alumno
+                </h4>
+            </div>
+            <div class="card-body p-4">
+                <form>
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <label class="form-label">
+                                Legajo
+                            </label>
+                            <input type="number" class="form-control" id="legajo" placeholder="Ej: 1001" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">
+                                Nombre
+                            </label>
+                            <input type="text" class="form-control" id="nombreAlumno" placeholder="Ingrese nombre"
+                                required>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">
+                                Apellido
+                            </label>
+                            <input type="text" class="form-control" id="apellidoAlumno" placeholder="Ingrese apellido"
+                                required>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">
+                                DNI
+                            </label>
+                            <input type="number" class="form-control" id="dniAlumno" placeholder="Ingrese DNI" required>
+                        </div>
+                        <div class="col-md-8">
+                            <label class="form-label">
+                                Correo electrónico
+                            </label>
+                            <input type="email" class="form-control" id="correoAlumno" placeholder="ejemplo@gmail.com"
+                                required>
+                        </div>
+                        <div class="col-md-8">
+                            <label class="form-label">
+                                Carrera
+                            </label>
+                            <input type="text" class="form-control" id="carreraAlumno"
+                                placeholder="Ej: Analista Programador Universitario" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">
+                                Año de cursada
+                            </label>
+                            <input type="number" class="form-control" id="anio" placeholder="Ej: 1" required>
+                        </div>
+                    </div>
+                    <div class="text-center mt-4">
+                        <button id="btnGuardar" class="btn btn-success btn-lg px-5">
+                            <i class="bi bi-save-fill"></i>
+                            Guardar datos
+                        </button>
+                    </div>
+                    <div id="mensaje" class="text-center mt-3 fw-bold">
+                    </div>
+                </form>
+            </div>
+        </div>
+        <!-- TABLA -->
+        <div class="card shadow border-0 rounded-4">
+            <div class="card-header bg-dark text-white">
+                <h4 class="mb-0">
+                    <i class="bi bi-table"></i>
+                    Alumnos Registrados
+                </h4>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-striped table-hover align-middle" id="tablaAlumnos">
+                        <thead class="table-success">
+                            <tr>
+                                <th>Legajo</th>
+                                <th>Nombre</th>
+                                <th>Apellido</th>
+                                <th>DNI</th>
+                                <th>Email</th>
+                                <th>Carrera</th>
+                                <th>Año</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="cuerpoTabla">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/alumnos.js"></script>
+</body>
+
+</html>
