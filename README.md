@@ -321,23 +321,6 @@ exit
 
 ---
 
-# 📷 Evidencias
-
-Durante la ejecución del proyecto se recomienda registrar capturas de:
-
-- Construcción de imágenes.
-- Inicio de los contenedores.
-- Contenedores en ejecución.
-- Interfaz principal.
-- CRUD de Personal.
-- CRUD de Alumnos.
-- Logs del backend.
-- Logs de PostgreSQL.
-- Comunicación entre contenedores.
-- Base de datos con registros.
-
----
-
 # 📚 Objetivos cumplidos
 
 - Desarrollo de una aplicación web Full-Stack.
